@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'app'
+    static_configs:
+      - targets: ['app-v2:5000']
+
+  - job_name: 'external-api'
+    static_configs:
+      - targets: ['external-api-v2:5001']
+
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor-v2:8080']
